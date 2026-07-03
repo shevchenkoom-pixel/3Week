@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); echo \"$input\" | grep -q '\"stop_hook_active\":true' && exit 0; git diff HEAD --quiet && exit 0; claude -p 'Используй reviewer-субагента (.claude/agents/reviewer.md). Просмотри изменения, внесённые с момента последнего коммита (git diff HEAD), и запиши результаты ревью в файл planning/review.md.' --allowedTools 'Bash(git diff:*)' 'Bash(git status:*)' Read Glob Grep Write Task > /dev/null 2>&1"
+          }
+        ]
+      }
+    ]
+  }
+}
